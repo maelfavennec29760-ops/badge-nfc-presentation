@@ -1,0 +1,75 @@
+@use 'variables' as *;
+
+// Un seul grand cadre, avec une ligne par limite
+.liste {
+  border: 1px solid $bordure;
+  border-radius: $rayon-carte;
+  background: $carte;
+}
+
+// Trois colonnes : le titre, le risque, l'amélioration
+.limite {
+  display: grid;
+  grid-template-columns: 260px 1fr 1fr;
+  gap: 32px;
+  padding: 24px;
+
+  & + & { border-top: 1px solid $bordure; }
+
+  h3 {
+    margin: 0 0 6px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  p {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+}
+
+.titre {
+  margin: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  font-family: $police-titre;
+  font-size: 17px;
+  line-height: 1.35;
+}
+
+.icone {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: $rayon;
+  display: grid;
+  place-items: center;
+  background: rgba($primaire, 0.1);
+  color: $primaire;
+}
+
+.risque { color: $refuse-texte; }
+.amelioration { color: $autorise-texte; }
+
+// Tablette : le titre passe au-dessus des deux textes
+@media (max-width: $tablette) {
+  .limite {
+    grid-template-columns: 1fr 1fr;
+    gap: 16px 24px;
+  }
+
+  .titre {
+    grid-column: 1 / -1;
+    align-items: center;
+  }
+}
+
+// Mobile : tout l'un sous l'autre
+@media (max-width: $mobile) {
+  .limite {
+    grid-template-columns: 1fr;
+    padding: 20px 16px;
+  }
+}
