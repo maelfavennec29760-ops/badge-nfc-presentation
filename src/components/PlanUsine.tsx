@@ -48,6 +48,8 @@ export default function PlanUsine({ leds, onPorte }: Props) {
                     >
                         <title>{p.nom}</title>
                         <rect x={p.x - largeur / 2} y={p.y - hauteur / 2} width={largeur} height={hauteur} className={styles.ouverture}/>
+                        {/* Cercle invisible : une zone plus large à toucher du doigt */}
+                        {onPorte && <circle cx={p.x} cy={p.y} r={24} className={styles.cible} />}
                         <circle cx={p.x} cy={p.y} r={12} className={`${styles.led} ${couleur}`} />
                         <text x={p.x} y={p.y} className={styles.numero}>{p.numero}</text>
                     </g>

@@ -3,9 +3,8 @@
 // Deux colonnes : le menu fixe à gauche, le contenu à droite
 .app {
   display: grid;
-  grid-template-columns: $largeur-menu 1fr;
+  grid-template-columns: $largeur-menu minmax(0, 1fr);
   min-height: 100vh;
-  min-width: 1024px; // Appli desktop uniquement : en dessous, on fait défiler plutôt que de tout écraser
 }
 
 // Le menu reste visible quand on fait défiler une longue page
@@ -31,6 +30,24 @@
   font-family: $police-titre;
   font-weight: 700;
   font-size: 18px;
+}
+
+// Le bouton d'ouverture n'existe que sur mobile
+.boutonMenu {
+  display: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: none;
+  border-radius: $rayon;
+  background: none;
+  color: #FFFFFF;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid $primaire;
+  }
 }
 
 .liens {
@@ -105,9 +122,122 @@
 }
 
 .contenu {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1164px; // 1100px de contenu, plus les marges : les lignes restent agréables à lire
   min-width: 0;
+  margin: 0 auto;
   padding: 32px;
   display: flex;
   flex-direction: column;
   gap: 24px;
+}
+
+// ---------- Tablette et petit ordinateur : le menu ne garde que les icônes ----------
+@media (max-width: #{$tablette}) and (min-width: #{$mobile + 1px}) {
+  .app {
+    grid-template-columns: $largeur-menu-reduit minmax(0, 1fr);
+  }
+
+  .menu {
+    padding: 24px 12px;
+  }
+
+  .logo {
+    justify-content: center;
+    padding: 0;
+  }
+
+  .lien {
+    justify-content: center;
+  }
+
+  .pied {
+    align-items: center;
+  }
+
+  // Caché à l'écran, mais toujours lu par les lecteurs d'écran
+  .libelle {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  // Au survol ou au clavier, le nom apparaît à droite de l'icône
+  .lien,
+  .deconnexion {
+    position: relative;
+  }
+
+  .lien:hover .libelle,
+  .lien:focus-visible .libelle,
+  .deconnexion:hover .libelle,
+  .deconnexion:focus-visible .libelle {
+    left: calc(100% + 16px);
+    z-index: 10;
+    width: auto;
+    height: auto;
+    padding: 6px 10px;
+    clip-path: none;
+    border-radius: $rayon;
+    background: $menu;
+    color: #FFFFFF;
+    font-size: 13px;
+  }
+}
+
+// ---------- Mobile : une barre en haut, avec un bouton pour ouvrir le menu ----------
+@media (max-width: #{$mobile}) {
+  .app {
+    display: block;
+  }
+
+  .menu {
+    height: auto;
+    max-height: 100dvh;
+    overflow-y: auto;
+    z-index: 10;
+    padding: 8px 16px;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0;
+  }
+
+  .logo {
+    padding: 0;
+  }
+
+  .boutonMenu {
+    display: grid;
+  }
+
+  .liens,
+  .pied {
+    display: none;
+    width: 100%;
+  }
+
+  .menuOuvert .liens {
+    display: flex;
+    margin-top: 8px;
+  }
+
+  .menuOuvert .pied {
+    display: flex;
+    box-sizing: border-box;
+    margin-top: 8px;
+  }
+
+  .lien {
+    font-size: 16px;
+  }
+
+  .contenu {
+    padding: 24px 16px;
+  }
 }

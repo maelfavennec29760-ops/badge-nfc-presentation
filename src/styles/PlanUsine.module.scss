@@ -59,3 +59,30 @@
     stroke-width: 4;
   }
 }
+
+.cible {
+  fill: transparent;
+}
+
+// Sur mobile, le plan rétrécit : on agrandit les pastilles et les textes pour compenser
+@media (max-width: $mobile) {
+  .plan {
+    overflow: visible;
+  }
+
+  .nomZone {
+    font-size: 22px;
+  }
+
+  .numero {
+    font-size: 24px;
+  }
+
+  .led {
+    r: 22px;
+  }
+
+  .cible {
+    r: 50px;
+  }
+}

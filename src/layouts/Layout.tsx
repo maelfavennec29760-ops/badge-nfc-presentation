@@ -1,6 +1,7 @@
+import { useState } from 'react'
 import { NavLink, Outlet } from "react-router"
 import type { LucideIcon } from "lucide-react"
-import { House, MousePointerClick, Network, KeyRound, Radio, WifiOff, FlaskConical, TriangleAlert, GraduationCap, IdCard, ExternalLink } from 'lucide-react'
+import { House, MousePointerClick, Network, KeyRound, Radio, WifiOff, FlaskConical, TriangleAlert, GraduationCap, IdCard, ExternalLink, Menu, X } from 'lucide-react'
 import styles from '../styles/Layout.module.scss'
 
 // Un lien du menu : son chemin, son libellé et son icone
@@ -19,21 +20,29 @@ const LIENS: LienMenu[] = [
 ]
 
 export default function Layout() {
+    // Seulement utile sur mobile : ailleurs, le menu est toujours visible
+    const [menuOuvert, setMenuOuvert] = useState(false)
+
     return (
         <div className={styles.app}>
-            <nav className={styles.menu} aria-label="Navigation principale">
+            <nav className={`${styles.menu} ${menuOuvert ? styles.menuOuvert : ''}`} aria-label="Navigation principale"
+                onKeyDown={(e) => { if (e.key === 'Escape') setMenuOuvert(false) }}>
                 <div className={styles.logo}>
                     <IdCard size={26} aria-hidden="true"/>
-                    <span>Badge NFC</span>
+                    <span className={styles.libelle}>Badge NFC</span>
                 </div>
-                <ul className={styles.liens}>
+                <button type="button" className={styles.boutonMenu} aria-expanded={menuOuvert} aria-controls="liens-menu"
+                    aria-label={menuOuvert ? "Fermer le menu" : "Ouvrir le menu"} onClick={() => setMenuOuvert(!menuOuvert)}>
+                    {menuOuvert ? <X size={24} aria-hidden="true" /> : <Menu size={24} aria-hidden="true" />}
+                </button>
+                <ul id="liens-menu" className={styles.liens}>
                     {LIENS.map((lien) => {
                         const Icone = lien.icone
                         return (
                             <li key={lien.chemin}>
-                                <NavLink to={lien.chemin} end={lien.chemin === '/'} className={({ isActive }) => `${styles.lien} ${isActive ? styles.lienActif : ''}`}>
+                                <NavLink to={lien.chemin} end={lien.chemin === '/'} onClick={() => setMenuOuvert(false)} className={({ isActive }) => `${styles.lien} ${isActive ? styles.lienActif : ''}`}>
                                     <Icone size={18} aria-hidden="true"/>
-                                    {lien.libelle}
+                                    <span className={styles.libelle}>{lien.libelle}</span>
                                 </NavLink>
                             </li>
                         )
@@ -42,9 +51,9 @@ export default function Layout() {
                 <div className={styles.pied}>
                     <a className={styles.deconnexion} href="https://github.com/maelfavennec29760-ops/Badge-NFC" target="_blank" rel="noreferrer">
                         <ExternalLink size={16} aria-hidden="true" />
-                        Voir le code sur GitHub
+                        <span className={styles.libelle}>Voir le code sur GitHub</span>
                     </a>
-                </div>                
+                </div>
             </nav>
             <main className={styles.contenu}>
                 <Outlet />
