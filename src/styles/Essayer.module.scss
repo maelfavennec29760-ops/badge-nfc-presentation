@@ -1,0 +1,58 @@
+@use 'variables' as *;
+
+.salaries {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.carte {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px;
+  border: 2px solid $bordure;
+  border-radius: $rayon-carte;
+  background: $carte;
+  color: $texte;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+
+  &:hover { border-color: $bordure-champ; }
+  &:focus-visible { outline: 3px solid $primaire; outline-offset: 2px; }
+}
+
+.choisi, .choisi:hover { border-color: $primaire; }
+
+.avatar {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: $primaire;
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+.infos {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.zones {
+  color: $texte-secondaire;
+  font-size: 13px;
+}
+
+.message {
+  margin: 0;
+  padding: 14px 16px;
+  border: 1px solid $bordure;
+  border-radius: $rayon;
+  background: $carte;
+  text-align: center;
+}

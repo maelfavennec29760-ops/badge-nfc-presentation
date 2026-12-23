@@ -25,9 +25,11 @@ const PORTES = [
     { numero: 10, nom: "Entrée du personnel", x: 145, y: 20, verticale: false }
 ]
 
-export default function PlanUsine({ leds }: { leds: Leds }) {
+type Props = { leds: Leds, onPorte?: (numero: number) => void }
+
+export default function PlanUsine({ leds, onPorte }: Props) {
     return (
-        <svg viewBox="0 0 800 420" className={styles.plan} role="img" aria-label="Plan de l'usine">
+        <svg viewBox="0 0 800 420" className={styles.plan} role={onPorte ? "group" : "img"} aria-label="Plan de l'usine">
             {ZONES.map((z) => (
                 <g key={z.nom}>
                     <rect x={z.x} y={z.y} width={z.largeur} height={z.hauteur} className={styles.zone} />
@@ -41,7 +43,9 @@ export default function PlanUsine({ leds }: { leds: Leds }) {
                  const hauteur = p.verticale ? 48 : 8
                  const couleur = led === "AUTORISE" ? styles.autorise : led === "REFUSE" ? styles.refuse : ""
                  return (
-                    <g key={svgId} id={svgId}>
+                    <g key={svgId} id={svgId} className={styles.porte} onClick={() => onPorte?.(p.numero)} style={{ cursor: onPorte ? 'pointer' : undefined }} role={onPorte ? "button" : undefined} tabIndex={onPorte ? 0 : undefined} aria-label={`Porte ${p.numero}, ${p.nom}`}
+                       onKeyDown={(e) => { if(e.key === "Enter" || e.key === " ") {e.preventDefault(); onPorte?.(p.numero)} }} 
+                    >
                         <title>{p.nom}</title>
                         <rect x={p.x - largeur / 2} y={p.y - hauteur / 2} width={largeur} height={hauteur} className={styles.ouverture}/>
                         <circle cx={p.x} cy={p.y} r={12} className={`${styles.led} ${couleur}`} />

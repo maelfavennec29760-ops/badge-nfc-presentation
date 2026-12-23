@@ -50,3 +50,12 @@
   fill: $refuse;
   filter: drop-shadow(0 0 8px $refuse);
 }
+
+.porte {
+  outline: none;
+
+  &:focus-visible .led {
+    stroke: $primaire;
+    stroke-width: 4;
+  }
+}
