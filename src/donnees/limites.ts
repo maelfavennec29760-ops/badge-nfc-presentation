@@ -1,4 +1,4 @@
-import { CreditCard, FlaskConical, KeyRound, Server, WifiOff, type LucideIcon } from 'lucide-react'
+import { CreditCard, KeyRound, Server, WifiOff, type LucideIcon } from 'lucide-react'
 
 export type Limite = { icone: LucideIcon, titre: string, risque: string, amelioration: string }
 
@@ -26,11 +26,5 @@ export const LIMITES: Limite[] = [
         titre: "Un seul serveur possible",
         risque: "Les connexions temps réel sont gardées en mémoire, ce qui empêche d'en lancer plusieurs.",
         amelioration: "Ajouter un relais comme Redis (Pub/Sub), pour que chaque serveur reçoive les événements des autres."
-    },
-    // {
-    //     icone: FlaskConical,
-    //     titre: "Peu de tests hors de l'API",
-    //     risque: "J'ai concentré les tests sur le cœur du projet. La décision hors ligne de la passerelle n'est pas encore testée.",
-    //     amelioration: "Tester cette décision en premier, puis l'interface."
-    // }
+    }
 ]
