@@ -124,7 +124,7 @@
 .contenu {
   box-sizing: border-box;
   width: 100%;
-  max-width: 1164px; // 1100px de contenu, plus les marges : les lignes restent agréables à lire
+  max-width: 1600px; // Remplit un écran 1920, et reste centré sur un écran ultra-large
   min-width: 0;
   margin: 0 auto;
   padding: 32px;

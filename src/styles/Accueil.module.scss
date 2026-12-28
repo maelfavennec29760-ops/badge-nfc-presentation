@@ -1,0 +1,110 @@
+@use 'variables' as *;
+
+// La vidéo à gauche, le résumé du projet à droite
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  gap: 24px;
+}
+
+.video {
+  aspect-ratio: 16 / 9;
+  display: grid;
+  place-items: center;
+  border-radius: $rayon-carte;
+  background: $menu;
+  color: $menu-texte;
+}
+
+// Les trois cartes se partagent la hauteur de la vidéo, les boutons restent en bas
+.resume {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.points {
+  flex: 1;
+  display: grid;
+  gap: 16px;
+}
+
+.point {
+  padding: 16px 20px;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-content: center;
+  column-gap: 14px;
+  border: 1px solid $bordure;
+  border-radius: $rayon-carte;
+  background: $carte;
+
+  svg { margin-top: 2px; color: $primaire; }
+  h2 { margin: 0 0 4px; font-family: $police-titre; font-size: 17px; }
+  p { grid-column: 2; margin: 0; font-size: 15px; line-height: 1.5; }
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+
+  a { flex: 1; justify-content: center; text-align: center; text-decoration: none; white-space: nowrap; }
+}
+
+// Deux colonnes : le projet à gauche, l'IA à droite
+.textes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+
+  section {
+    padding: 28px;
+    border: 1px solid $bordure;
+    border-radius: $rayon-carte;
+    background: $carte;
+  }
+
+  h2 {
+    margin: 0 0 8px;
+    font-family: $police-titre;
+    font-size: 20px;
+  }
+
+  p { margin: 0 0 12px; line-height: 1.7; }
+  p:last-child { margin-bottom: 0; }
+  p + h2 { margin-top: 24px; }
+}
+
+.contact {
+  padding: 24px 28px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border-radius: $rayon-carte;
+  background: $menu;
+  color: #FFFFFF;
+
+  p { margin: 0; font-weight: 600; }
+  a { text-decoration: none; }
+}
+
+// Ordinateur portable : cartes plus serrées, pour garder la hauteur de la vidéo
+@media (max-width: 1440px) {
+  .resume, .points { gap: 12px; }
+  .point { padding: 10px 16px; }
+}
+
+// Petit écran d'ordinateur : le résumé passe sous la vidéo, en trois colonnes
+@media (max-width: 1280px) {
+  .hero { grid-template-columns: minmax(0, 1fr); }
+  .points { grid-template-columns: repeat(3, 1fr); }
+  .actions a { flex: none; }
+}
+
+@media (max-width: $mobile) {
+  .points, .textes { grid-template-columns: 1fr; }
+  .textes section { padding: 20px; }
+}
