@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { NavLink, Outlet } from "react-router"
 import type { LucideIcon } from "lucide-react"
-import { House, MousePointerClick, Network, KeyRound, Radio, WifiOff, FlaskConical, TriangleAlert, GraduationCap, IdCard, ExternalLink, Menu, X } from 'lucide-react'
+import { House, MousePointerClick, Network, KeyRound, Radio, WifiOff, FlaskConical, TriangleAlert, GraduationCap, IdCard, ExternalLink, Menu, X, Router } from 'lucide-react'
 import styles from '../styles/Layout.module.scss'
 
 // Un lien du menu : son chemin, son libellé et son icone
@@ -12,6 +12,7 @@ const LIENS: LienMenu[] = [
     { chemin: '/essayer', libelle: "Essayer", icone: MousePointerClick },
     { chemin: '/architecture', libelle: "Architecture", icone: Network },
     { chemin: '/badge-signe', libelle: "Le badge signé", icone: KeyRound },
+    { chemin: '/passerelle', libelle: "La passerelle", icone: Router },
     { chemin: '/temps-reel', libelle: "Le temps réel", icone: Radio },
     { chemin: '/hors-ligne', libelle: "Le mode hors ligne", icone: WifiOff },
     { chemin: '/qualite', libelle: "Tests et qualité", icone: FlaskConical },

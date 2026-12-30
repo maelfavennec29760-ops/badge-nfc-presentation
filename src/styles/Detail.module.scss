@@ -8,6 +8,7 @@
 
   h2 { margin: 0 0 8px; font-family: $police-titre; font-size: 20px; }
   p { margin: 0; line-height: 1.7; }
+  p + p { margin-top: 12px; }
   .suite { margin-top: 32px; }
 }
 
@@ -16,6 +17,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) 420px;
   gap: 32px;
+  align-items: start;
 }
 
 .photo {
@@ -118,7 +120,7 @@
   font-size: 16px;
 }
 
-.attaques {
+.cartes {
   margin: 20px 0;
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));

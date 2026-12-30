@@ -4,6 +4,7 @@ import Accueil from './pages/Accueil'
 import Essayer from './pages/Essayer'
 import Architecture from './pages/Architecture'
 import BadgeSigne from './pages/BadgeSigne'
+import Passerelle from './pages/Passerelle'
 import TempsReel from './pages/TempsReel'
 import HorsLigne from './pages/HorsLigne'
 import Qualite from './pages/Qualite'
@@ -18,6 +19,7 @@ export default function App() {
                 <Route path="essayer" element={<Essayer />} />
                 <Route path="architecture" element={<Architecture />} />
                 <Route path="badge-signe" element={<BadgeSigne />} />
+                <Route path="passerelle" element={<Passerelle/> } />
                 <Route path="temps-reel" element={<TempsReel />} />
                 <Route path="hors-ligne" element={<HorsLigne />} />
                 <Route path="qualite" element={<Qualite />} />

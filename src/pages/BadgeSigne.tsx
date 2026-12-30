@@ -1,7 +1,7 @@
 ﻿import PageHeader from '../components/PageHeader'
 import { BLOCS, FICHE, ETAPES, ATTAQUES } from '../donnees/badge'
 import photo from '../assets/carte-lecteur.webp'
-import styles from '../styles/BadgeSigne.module.scss'
+import styles from '../styles/Detail.module.scss'
 import ExtraitCode from '../components/ExtraitCode'
 import { Link } from 'react-router'
 
@@ -92,7 +92,7 @@ export default function BadgeSigne() {
             </div>
             <section className={styles.cadre}>
                 <h2>Trois façons de tricher</h2>
-                <div className={styles.attaques}>
+                <div className={styles.cartes}>
                     {ATTAQUES.map((a) => {
                         const Icon = a.icone
                         return (
