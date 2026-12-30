@@ -1,0 +1,151 @@
+@use 'variables' as *;
+
+.cadre {
+  padding: 28px;
+  border: 1px solid $bordure;
+  border-radius: $rayon-carte;
+  background: $carte;
+
+  h2 { margin: 0 0 8px; font-family: $police-titre; font-size: 20px; }
+  p { margin: 0; line-height: 1.7; }
+  .suite { margin-top: 32px; }
+}
+
+// Les infos à gauche, la photo à droite
+.haut {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 420px;
+  gap: 32px;
+}
+
+.photo {
+  width: 100%;
+  height: auto;
+  border-radius: $rayon;
+}
+
+.fiche {
+  margin: 16px 0 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+
+  dt { color: $texte-secondaire; font-size: 13px; }
+  dd { margin: 4px 0 0; font-weight: 600; }
+}
+
+.definitions {
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid $bordure;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 24px;
+
+  h3 { margin: 0 0 4px; font-size: 16px; }
+  code {
+  display: inline-block;
+  margin-top: 8px;
+  font-family: Consolas, monospace;
+  font-size: 14px;
+  color: $primaire;
+  overflow-wrap: anywhere;
+}
+}
+
+.blocs {
+  margin: 24px 0 20px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.bloc {
+  padding: 14px 16px;
+  border-radius: $rayon;
+  background: $fond;
+
+  h3 { margin: 0 0 6px; color: $texte-secondaire; font-size: 13px; font-weight: 400; }
+  code { font-family: Consolas, monospace; font-size: 18px; }
+}
+
+.identifiant { color: $primaire; }
+.signature { color: $hors-ligne; }
+
+.legende {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 32px;
+  font-size: 15px;
+}
+
+.etapes {
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 24px;
+
+  h3 { margin: 0 0 4px; font-size: 16px; }
+}
+
+// Le numéro dans un rond bleu
+.rang {
+  width: 32px;
+  height: 32px;
+  margin-bottom: 10px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: $primaire;
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+// Le code à gauche, les explications à droite
+.colonnes {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 24px;
+}
+
+.explications h3 {
+  margin: 20px 0 4px;
+  font-size: 16px;
+}
+
+.attaques {
+  margin: 20px 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 32px;
+
+  svg { color: $primaire; }
+  h3 { margin: 8px 0 4px; font-size: 16px; }
+}
+
+// Le motif de refus, le même que dans l'application
+.motif {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 4px 10px;
+  border-radius: $rayon;
+  background: $refuse-fond;
+  color: $refuse-texte;
+  font-family: Consolas, monospace;
+  font-size: 13px;
+}
+
+@media (max-width: 1280px) {
+  .haut { grid-template-columns: minmax(0, 1fr); }
+  .photo { max-width: 420px; }
+  .colonnes { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: $mobile) {
+  .cadre { padding: 20px; }
+}

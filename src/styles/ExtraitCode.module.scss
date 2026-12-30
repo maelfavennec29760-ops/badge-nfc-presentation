@@ -1,0 +1,33 @@
+@use 'variables' as *;
+
+.extrait {
+  margin: 0;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: $rayon-carte;
+  background: $menu;
+  color: #FFFFFF;
+}
+
+.entete {
+  padding: 12px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 16px;
+  border-bottom: 1px solid $menu-separateur;
+  color: $menu-texte;
+  font-size: 13px;
+
+  a { color: #FFFFFF; }
+}
+
+// Une ligne trop longue défile dans le cadre
+.code {
+  margin: 0;
+  padding: 20px;
+  overflow-x: auto;
+  font-family: Consolas, monospace;
+  font-size: 14px;
+  line-height: 1.65;
+}
