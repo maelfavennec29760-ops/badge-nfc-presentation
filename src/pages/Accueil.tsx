@@ -15,7 +15,7 @@ export default function Accueil() {
         <>
             <PageHeader titre="Badge NFC" sousTitre="Contrôle d'accès et pointeuse, du lecteur physique au site web" />
             <div className={styles.hero}>
-                <div className={styles.video}>Vidéo de démonstration à venir</div>
+                <video src="/badge-nfc-demo.mp4" className={styles.video} poster="/demo-couverture.jpg" controls playsInline preload="none" aria-label="Vidéo de démonstration du projet Badge NFC"/>
                 <div className={styles.resume}>
                     <div className={styles.points}>
                         {POINTS.map((p) => {

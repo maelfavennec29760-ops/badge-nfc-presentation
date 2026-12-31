@@ -8,12 +8,10 @@
 }
 
 .video {
+  width: 100%;
   aspect-ratio: 16 / 9;
-  display: grid;
-  place-items: center;
   border-radius: $rayon-carte;
   background: $menu;
-  color: $menu-texte;
 }
 
 // Les trois cartes se partagent la hauteur de la vidéo, les boutons restent en bas
